@@ -1,5 +1,9 @@
+local dir = vim.fn.expand("~/Desktop/typst-preview.nvim")
+
 return {
-  dir = vim.fn.expand("~/Desktop/typst-preview.nvim"),
+  dir = dir,
+  -- local development checkout: only load it on machines that have it
+  cond = vim.fn.isdirectory(dir) == 1,
   name = "typst-preview.nvim",
   ft = { "typst" },
   opts = {},

@@ -63,9 +63,17 @@ vim.keymap.set("n", "<localleader>cb", ":Leet<CR>", { desc = "begin", silent = t
 
 vim.keymap.set("n", "<leader>mm", function()
   local input_file = vim.fn.expand("%:p")
-  local output_file = vim.fn.expand("%:r") .. ".pdf"
-  local cmd = string.format(":!pandoc '%s' -t beamer -o '%s'<CR>", input_file, output_file)
-  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(cmd, true, false, true), "n", false)
+  local output_file = vim.fn.expand("%:p:r") .. ".pdf"
+  -- Argument list (no shell) so paths with spaces/quotes work on macOS and Windows
+  vim.system({ "pandoc", input_file, "-t", "beamer", "-o", output_file }, { text = true }, function(res)
+    vim.schedule(function()
+      if res.code == 0 then
+        vim.notify("Wrote " .. output_file, vim.log.levels.INFO)
+      else
+        vim.notify("pandoc failed:\n" .. (res.stderr or ""), vim.log.levels.ERROR)
+      end
+    end)
+  end)
 end, {
   noremap = true,
   silent = true,

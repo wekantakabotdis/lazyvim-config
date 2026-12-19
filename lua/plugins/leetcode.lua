@@ -9,6 +9,6 @@ return {
   },
   opts = {
     lang = "java",
-    image_support = true,
+    image_support = vim.fn.has("win32") == 0, -- needs image.nvim
   },
 }

@@ -4,6 +4,7 @@ return {
     opts = {
       servers = {
         r_language_server = {
+          enabled = vim.fn.executable("R") == 1,
           filetypes = { "r", "rmd" },
         },
         pylsp = {

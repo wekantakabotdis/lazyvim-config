@@ -23,6 +23,8 @@ return {
 
   {
     "3rd/image.nvim",
+    -- kitty graphics protocol + magick rock: terminal-only, not available on Windows
+    cond = vim.fn.has("win32") == 0,
     dependencies = { "luarocks.nvim" },
     opts = {
       backend = "kitty",
@@ -60,6 +62,7 @@ return {
 
   {
     "vhyrro/luarocks.nvim",
+    cond = vim.fn.has("win32") == 0, -- needs a Unix build toolchain for the magick rock
     priority = 1001,
     opts = {
       rocks = { "magick" },
@@ -69,9 +72,9 @@ return {
   {
     "benlubas/molten-nvim",
     build = ":UpdateRemotePlugins",
-    dependencies = { "3rd/image.nvim" },
+    dependencies = { { "3rd/image.nvim", optional = true } },
     init = function()
-      vim.g.molten_image_provider = "image.nvim"
+      vim.g.molten_image_provider = vim.fn.has("win32") == 1 and "none" or "image.nvim"
       vim.g.molten_image_location = "virt"
       vim.g.molten_output_win_max_height = 20
       vim.g.molten_auto_open_output = false

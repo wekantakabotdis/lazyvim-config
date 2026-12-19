@@ -1,6 +1,7 @@
 return {
   "toppair/peek.nvim",
   event = { "VeryLazy" },
+  cond = vim.fn.executable("deno") == 1, -- build and runtime need deno
   build = "deno task --quiet build:fast",
   config = function()
     -- default config:
